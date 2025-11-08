@@ -1,0 +1,43 @@
+# MySQL Service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+spec:
+  selector:
+    app: mysql
+  ports:
+    - port: 3306
+      targetPort: 3306
+  type: ClusterIP
+
+# Backend Service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: backend
+  type: NodePort
+  ports:
+    - port: 8080        # backend containerPort
+      targetPort: 8080  # backend containerPort
+      nodePort: 32085   # Node Port to access backend externally
+
+# Frontend Service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+spec:
+  selector:
+    app: frontend
+  type: NodePort
+  ports:
+    - port: 80         # nginx default containerPort
+      targetPort: 80   # containerPort
+      nodePort: 32084  # NodePort to open frontend in browser
